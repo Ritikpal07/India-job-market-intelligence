@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India Job Market Intelligence 2025 | Dashboard</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <style>
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a24;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-green: #10b981;
+            --accent-orange: #f59e0b;
+            --accent-pink: #ec4899;
+            --accent-cyan: #06b6d4;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: #2d2d3a;
+            --gradient-1: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            --gradient-2: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Background */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(59, 130, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 70%);
+            z-index: -1;
+            animation: bgPulse 15s ease-in-out infinite;
+        }
+        
+        @keyframes bgPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Header */
+        header {
+            padding: 2rem 4rem;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 15, 0.8);
+        }
+        
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gradient-1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Space Mono', monospace;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .logo-text span {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        .header-meta {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+        
+        .meta-item {
+            text-align: right;
+        }
+        
+        .meta-item label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+        
+        .meta-item span {
+            display: block;
+            font-family: 'Space Mono', monospace;
+            font-size: 1rem;
+            color: var(--accent-green);
+        }
+        
+        /* Main Container */
+        main {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 2rem 4rem 4rem;
+        }
+        
+        /* Hero Stats */
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-blue);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.1);
+        }
+        
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient-1);
+        }
+        
+        .stat-card:nth-child(2)::before { background: var(--gradient-2); }
+        .stat-card:nth-child(3)::before { background: linear-gradient(135deg, #f59e0b 0%, #ec4899 100%); }
+        .stat-card:nth-child(4)::before { background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%); }
+        .stat-card:nth-child(5)::before { background: linear-gradient(135deg, #06b6d4 0%, #10b981 100%); }
+        
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-value {
+            font-family: 'Space Mono', monospace;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            line-height: 1;
+        }
+        
+        .stat-change {
+            font-size: 0.85rem;
+            color: var(--accent-green);
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        
+        /* Charts Grid */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .chart-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .chart-card:hover {
+            border-color: var(--accent-purple);
+        }
+        
+        .chart-card.full-width {
+            grid-column: span 2;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .chart-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .chart-badge {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid var(--accent-blue);
+            border-radius: 20px;
+            color: var(--accent-blue);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+        }
+        
+        .chart-container.tall {
+            height: 400px;
+        }
+        
+        /* Skills Table */
+        .skills-section {
+            margin-bottom: 3rem;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+        }
+        
+        .skill-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .skill-item:hover {
+            border-color: var(--accent-cyan);
+            transform: scale(1.02);
+        }
+        
+        .skill-name {
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+        
+        .skill-percent {
+            font-family: 'Space Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--accent-cyan);
+        }
+        
+        .skill-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: var(--accent-cyan);
+            border-radius: 0 0 12px 12px;
+            transition: width 0.5s ease;
+        }
+        
+        /* Insights Grid */
+        .insights-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .insight-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+        
+        .insight-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .insight-icon.blue { background: rgba(59, 130, 246, 0.15); }
+        .insight-icon.green { background: rgba(16, 185, 129, 0.15); }
+        .insight-icon.purple { background: rgba(139, 92, 246, 0.15); }
+        
+        .insight-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .insight-text {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        .insight-highlight {
+            color: var(--accent-green);
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 2rem 4rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        
+        .footer-brand {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+        
+        .footer-links {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        .footer-links a {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent-purple);
+        }
+        
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stat-card, .chart-card, .skill-item, .insight-card {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+        
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+        .stat-card:nth-child(5) { animation-delay: 0.5s; }
+        
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .hero-stats { grid-template-columns: repeat(3, 1fr); }
+            .skills-grid { grid-template-columns: repeat(3, 1fr); }
+            .insights-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        
+        @media (max-width: 768px) {
+            header, main, footer { padding-left: 1.5rem; padding-right: 1.5rem; }
+            .hero-stats { grid-template-columns: repeat(2, 1fr); }
+            .charts-grid { grid-template-columns: 1fr; }
+            .chart-card.full-width { grid-column: span 1; }
+            .skills-grid { grid-template-columns: repeat(2, 1fr); }
+            .insights-grid { grid-template-columns: 1fr; }
+            .header-content { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">JM</div>
+                <div class="logo-text">
+                    <h1>India Job Market Intelligence</h1>
+                    <span>Data Analytics Dashboard • 2025</span>
+                </div>
+            </div>
+            <div class="header-meta">
+                <div class="meta-item">
+                    <label>Data Source</label>
+                    <span>Naukri.com Patterns</span>
+                </div>
+                <div class="meta-item">
+                    <label>Last Updated</label>
+                    <span id="updateDate">Jan 02, 2025</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <!-- Hero Stats -->
+        <section class="hero-stats">
+            <div class="stat-card">
+                <div class="stat-label">Total Jobs Analyzed</div>
+                <div class="stat-value">1,200</div>
+                <div class="stat-change">↑ Fresh data</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Unique Companies</div>
+                <div class="stat-value">71</div>
+                <div class="stat-change">Across all tiers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Average Salary</div>
+                <div class="stat-value">₹18.3L</div>
+                <div class="stat-change">↑ Per annum</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Top City</div>
+                <div class="stat-value">Bengaluru</div>
+                <div class="stat-change">31.2% of all jobs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Most In-Demand</div>
+                <div class="stat-value">SQL</div>
+                <div class="stat-change">38.3% jobs require</div>
+            </div>
+        </section>
+        
+        <!-- Charts -->
+        <section class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Jobs by City Distribution</h3>
+                    <span class="chart-badge">Geographic</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="cityChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Jobs by Role Category</h3>
+                    <span class="chart-badge">Roles</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="roleChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Salary by Experience Level</h3>
+                    <span class="chart-badge">Compensation</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="salaryChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Salary Brackets Distribution</h3>
+                    <span class="chart-badge">Ranges</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="bracketChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="chart-card full-width">
+                <div class="chart-header">
+                    <h3 class="chart-title">Top 15 Hiring Companies</h3>
+                    <span class="chart-badge">Employers</span>
+                </div>
+                <div class="chart-container tall">
+                    <canvas id="companyChart"></canvas>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Top Skills -->
+        <section class="skills-section">
+            <div class="section-header">
+                <h2 class="section-title">🔥 Top 10 Most Demanded Skills</h2>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-item"><span class="skill-name">SQL</span><span class="skill-percent">38.3%</span></div>
+                <div class="skill-item"><span class="skill-name">Tableau</span><span class="skill-percent">24.1%</span></div>
+                <div class="skill-item"><span class="skill-name">Python</span><span class="skill-percent">23.9%</span></div>
+                <div class="skill-item"><span class="skill-name">Power BI</span><span class="skill-percent">23.3%</span></div>
+                <div class="skill-item"><span class="skill-name">Excel</span><span class="skill-percent">22.6%</span></div>
+                <div class="skill-item"><span class="skill-name">PostgreSQL</span><span class="skill-percent">20.7%</span></div>
+                <div class="skill-item"><span class="skill-name">Data Modeling</span><span class="skill-percent">17.3%</span></div>
+                <div class="skill-item"><span class="skill-name">MySQL</span><span class="skill-percent">17.1%</span></div>
+                <div class="skill-item"><span class="skill-name">ETL</span><span class="skill-percent">15.7%</span></div>
+                <div class="skill-item"><span class="skill-name">Dashboard Dev</span><span class="skill-percent">14.6%</span></div>
+            </div>
+        </section>
+        
+        <!-- Key Insights -->
+        <section class="insights-grid">
+            <div class="insight-card">
+                <div class="insight-icon blue">💡</div>
+                <h4 class="insight-title">Entry-Level Opportunity</h4>
+                <p class="insight-text">
+                    <span class="insight-highlight">187 jobs (15.6%)</span> are available for freshers with 0-1 years experience. 
+                    Average starting salary is <span class="insight-highlight">₹4.2 LPA</span>.
+                </p>
+            </div>
+            <div class="insight-card">
+                <div class="insight-icon green">📍</div>
+                <h4 class="insight-title">Location Matters</h4>
+                <p class="insight-text">
+                    <span class="insight-highlight">Bengaluru dominates</span> with 31% of all data jobs. 
+                    Remote jobs are only <span class="insight-highlight">3.4%</span> — most require office presence.
+                </p>
+            </div>
+            <div class="insight-card">
+                <div class="insight-icon purple">💰</div>
+                <h4 class="insight-title">Product Companies Pay More</h4>
+                <p class="insight-text">
+                    Product companies offer <span class="insight-highlight">₹22.1 LPA</span> average vs 
+                    <span class="insight-highlight">₹16.7 LPA</span> at IT services. That's a 32% premium.
+                </p>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">India Job Market Intelligence 2025</div>
+            <div class="footer-meta">Created by Ritik Pal | Data Analyst Portfolio Project</div>
+            <div class="footer-links">
+                <a href="#">GitHub Repository</a>
+                <a href="#">LinkedIn Profile</a>
+                <a href="#">Download Dataset</a>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Chart.js Global Config
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.font.family = "'DM Sans', sans-serif";
+        
+        // Color palette
+        const colors = {
+            blue: '#3b82f6',
+            purple: '#8b5cf6',
+            green: '#10b981',
+            orange: '#f59e0b',
+            pink: '#ec4899',
+            cyan: '#06b6d4',
+            red: '#ef4444'
+        };
+        
+        const gradientColors = [
+            colors.blue, colors.purple, colors.green, 
+            colors.orange, colors.pink, colors.cyan, colors.red
+        ];
+        
+        // 1. City Distribution Chart (Doughnut)
+        new Chart(document.getElementById('cityChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Bengaluru', 'Delhi NCR', 'Mumbai', 'Hyderabad', 'Pune', 'Chennai', 'Remote'],
+                datasets: [{
+                    data: [374, 190, 188, 166, 141, 100, 41],
+                    backgroundColor: gradientColors,
+                    borderWidth: 0,
+                    hoverOffset: 10
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { padding: 15, usePointStyle: true }
+                    }
+                },
+                cutout: '60%'
+            }
+        });
+        
+        // 2. Role Category Chart (Horizontal Bar)
+        new Chart(document.getElementById('roleChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Data Analyst', 'Business Analyst', 'Data Scientist', 'Python Developer', 'SQL Developer'],
+                datasets: [{
+                    label: 'Number of Jobs',
+                    data: [423, 290, 234, 141, 112],
+                    backgroundColor: [colors.blue, colors.purple, colors.green, colors.orange, colors.pink],
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: { grid: { color: '#2d2d3a' }, border: { display: false } },
+                    y: { grid: { display: false }, border: { display: false } }
+                }
+            }
+        });
+        
+        // 3. Salary by Experience Chart (Bar)
+        new Chart(document.getElementById('salaryChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Entry Level', 'Junior', 'Mid-Level', 'Senior', 'Expert'],
+                datasets: [{
+                    label: 'Avg Salary (LPA)',
+                    data: [4.2, 7.8, 14.5, 24.7, 50.0],
+                    backgroundColor: gradientColors.slice(0, 5),
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { 
+                        grid: { color: '#2d2d3a' }, 
+                        border: { display: false },
+                        ticks: { callback: value => '₹' + value + 'L' }
+                    },
+                    x: { grid: { display: false }, border: { display: false } }
+                }
+            }
+        });
+        
+        // 4. Salary Brackets Chart (Pie)
+        new Chart(document.getElementById('bracketChart'), {
+            type: 'pie',
+            data: {
+                labels: ['< 5 LPA', '5-10 LPA', '10-20 LPA', '20-35 LPA', '35+ LPA', 'Not Disclosed'],
+                datasets: [{
+                    data: [109, 295, 217, 167, 128, 284],
+                    backgroundColor: [...gradientColors.slice(0, 5), '#4b5563'],
+                    borderWidth: 0,
+                    hoverOffset: 15
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: { padding: 12, usePointStyle: true }
+                    }
+                }
+            }
+        });
+        
+        // 5. Top Companies Chart (Horizontal Bar)
+        new Chart(document.getElementById('companyChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Accenture', 'Capgemini', 'Wipro', 'Tech Mahindra', 'HCL Technologies', 
+                         'TCS', 'LTIMindtree', 'Infosys', 'IBM India', 'Cognizant',
+                         'Deutsche Bank', 'Zerodha', 'Happiest Minds', 'Zomato', 'Visa'],
+                datasets: [{
+                    label: 'Job Openings',
+                    data: [50, 48, 44, 43, 40, 38, 33, 31, 28, 27, 22, 20, 20, 19, 19],
+                    backgroundColor: colors.blue,
+                    borderRadius: 6,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                indexAxis: 'y',
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    x: { grid: { color: '#2d2d3a' }, border: { display: false } },
+                    y: { grid: { display: false }, border: { display: false } }
+                }
+            }
+        });
+        
+        // Update date
+        document.getElementById('updateDate').textContent = new Date().toLocaleDateString('en-US', {
+            month: 'short', day: '2-digit', year: 'numeric'
+        });
+    </script>
+</body>
+</html>
