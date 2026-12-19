@@ -1,6 +1,9 @@
 # 🇮🇳 India Job Market Intelligence 2025
 
-> **A comprehensive data analytics project analyzing 1,200+ job listings to uncover hiring trends, salary patterns, and skill demands in India's data job market.**
+> **A data analytics project that explores hiring trends, salary patterns and skill demand using 1,200 simulated job listings for India's data job market.**
+
+> **Note:** This is a portfolio project built with AI assistance. The dataset is **simulated** (generated in Python), not scraped or real job listings.
+> The findings show the analysis method and should not be read as real market statistics.
 
 ![Dashboard Preview](dashboard_preview.png)
 
@@ -8,7 +11,7 @@
 
 ## 📊 Project Overview
 
-This project analyzes the Indian job market for data-related roles, providing actionable insights for:
+This project shows how job listing data can be cleaned, queried with SQL and visualized to answer questions for:
 - **Job Seekers**: Which skills to learn, where to apply, salary expectations
 - **Recruiters**: Market benchmarks, competitive analysis
 - **Students**: Career planning and skill prioritization
@@ -25,7 +28,7 @@ This project analyzes the Indian job market for data-related roles, providing ac
 
 ---
 
-## 🔥 Top Insights
+## 🔥 Top Insights (simulated data)
 
 ### 1. Most In-Demand Skills
 ```
@@ -60,7 +63,7 @@ This project analyzes the Indian job market for data-related roles, providing ac
 
 | Tool | Purpose |
 |------|---------|
-| Python | Data collection, cleaning, analysis |
+| Python | Data generation, cleaning, analysis |
 | Pandas | Data manipulation |
 | SQLite | Database storage & queries |
 | SQL | Data analysis queries |
@@ -76,7 +79,7 @@ india-job-market-intelligence/
 │
 ├── data/
 │   ├── india_jobs_raw.csv          # Raw dataset (1200 jobs)
-│   ├── india_jobs_cleaned.csv      # Cleaned dataset (24 columns)
+│   ├── india_jobs_cleaned.csv      # Cleaned dataset (25 columns, 13 derived)
 │   ├── skills_analysis.csv         # Skills frequency analysis
 │   └── india_jobs.db               # SQLite database
 │
@@ -111,8 +114,8 @@ pip install pandas numpy
 ### Steps
 ```bash
 # 1. Clone the repository
-git clone https://github.com/yourusername/india-job-market-intelligence.git
-cd india-job-market-intelligence
+git clone https://github.com/Ritikpal07/India-job-market-intelligence.git
+cd India-job-market-intelligence
 
 # 2. Generate dataset
 python scripts/02_generate_dataset.py
@@ -170,13 +173,13 @@ The project includes a fully interactive HTML dashboard with:
 
 ---
 
-## 🎓 Key Takeaways for Job Seekers
+## 🎓 Key Takeaways from the Simulated Data
 
-1. **Learn SQL First** — It's required in 38% of all data jobs
-2. **Add Tableau or Power BI** — Visualization skills are crucial (24%)
-3. **Target Bengaluru** — 31% of all jobs are there
-4. **Aim for Product Companies** — They pay 32% more than IT services
-5. **Entry-level is accessible** — 187 jobs available for freshers
+1. **SQL is the top skill** — It appears in 38% of the listings
+2. **Tableau and Power BI follow** — Each appears in about 24% of the listings
+3. **Bengaluru leads** — 31% of the listings are there
+4. **Product companies pay more** — 32% above IT services on average
+5. **Entry-level roles** — 187 of the 1,200 listings are for freshers
 
 ---
 
@@ -193,12 +196,12 @@ The project includes a fully interactive HTML dashboard with:
 ## 👨‍💻 Author
 
 **Ritik Pal**
-- 🎓 B.Tech Student, UIT RGPV
-- 📍 Jabalpur, Madhya Pradesh
+- 🎓 B.Tech (ECE) 2026, Shri Ram Institute of Technology (RGPV), Jabalpur
+- 📍 Pune, Maharashtra
 - 💼 Aspiring Data Analyst
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-blue)](https://www.linkedin.com/in/ritik-pal07)
-[![GitHub](https://img.shields.io/badge/GitHub-Follow-black)](https://github.com/yourusername)
+[![GitHub](https://img.shields.io/badge/GitHub-Follow-black)](https://github.com/Ritikpal07)
 
 ---
 
